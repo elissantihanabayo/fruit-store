@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FreshFruit - Fresh fruits delivered to your door in Rwanda. Shop apples, bananas, mangoes, avocados and more." />
+  <title>FreshFruit | Freshness Delivered to Your Door</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('freshfruit_theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📍 Kigali, Rwanda</span>
+      <span class="topbar-center">Free delivery on orders over RWF 15,000</span>
+      <span>📞 +250 700 000 000</span>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="FreshFruit home">
+        <span class="brand-icon">🍃</span>
+        <span class="brand-name">Fresh<span class="brand-accent">Fruit</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#offers" class="nav-link">Special Offers</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search fruits..." aria-label="Search fruits" />
+          <button class="icon-btn" id="searchBtn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="eyebrow">Fresh • Healthy • Delivered</p>
+      <h1>Fresh Fruits.<br><span class="highlight">Better Living.</span><br>Delivered to You.</h1>
+      <p class="hero-text">Discover a wide selection of fresh, delicious, and carefully selected fruits. Shop conveniently online and enjoy quality fruits delivered to your doorstep across Kigali.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Shop Now</a>
+        <a href="#categories" class="btn btn-outline-light">Explore Fruits</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-icon">🚚</span><span>Fast Delivery</span></div>
+        <div class="trust-item"><span class="trust-icon">🌿</span><span>Always Fresh</span></div>
+        <div class="trust-item"><span class="trust-icon">🔒</span><span>Secure Checkout</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section section-cream" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow eyebrow-dark">Browse by Category</p>
+        <h2>Shop Fresh by <span class="text-green">Category</span></h2>
+        <p class="section-sub">Find your favorite fruits, hand-picked for quality and freshness.</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <button class="category-card active" data-category="all">
+          <div class="category-emoji">🧺</div>
+          <h3>All Fruits</h3>
+          <p>View all</p>
+        </button>
+        <button class="category-card" data-category="apples">
+          <div class="category-emoji">🍎</div>
+          <h3>Apples</h3>
+          <p>Crisp & sweet</p>
+        </button>
+        <button class="category-card" data-category="bananas">
+          <div class="category-emoji">🍌</div>
+          <h3>Bananas</h3>
+          <p>Rich in energy</p>
+        </button>
+        <button class="category-card" data-category="citrus">
+          <div class="category-emoji">🍊</div>
+          <h3>Citrus</h3>
+          <p>Oranges & lemons</p>
+        </button>
+        <button class="category-card" data-category="tropical">
+          <div class="category-emoji">🥭</div>
+          <h3>Tropical</h3>
+          <p>Mangoes & more</p>
+        </button>
+        <button class="category-card" data-category="berries">
+          <div class="category-emoji">🍇</div>
+          <h3>Grapes & Berries</h3>
+          <p>Juicy delights</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop / Products -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-header section-header-row">
+        <div>
+          <p class="eyebrow eyebrow-dark">Our Products</p>
+          <h2>Fresh Picks for <span class="text-green">You</span></h2>
+        </div>
+        <div class="shop-controls">
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Products rendered by JS -->
+      </div>
+      <p class="no-results" id="noResults" style="display:none;">No fruits found. Try a different search or category.</p>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="section section-offer" id="offers">
+    <div class="container offer-layout">
+      <div class="offer-content">
+        <p class="eyebrow">Limited Time Offer</p>
+        <h2>Get <span class="highlight">20% Off</span> Your First Order</h2>
+        <p>Enjoy fresh, premium fruits at a special price. Use the code below at checkout and bring healthy goodness to your home.</p>
+        <div class="promo-code-box">
+          <span class="promo-label">Use code:</span>
+          <span class="promo-code" id="promoCode">FRESH20</span>
+          <button class="btn btn-small btn-light" id="copyPromoBtn">Copy</button>
+        </div>
+        <a href="#shop" class="btn btn-primary">Shop the Offer</a>
+      </div>
+      <div class="offer-visual">
+        <div class="offer-card">
+          <div class="offer-badge">20% OFF</div>
+          <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=800&q=80&auto=format&fit=crop" alt="Fresh mixed fruits assortment" class="offer-image" />
+          <div class="offer-card-caption">
+            <strong>Fresh Fruit Basket</strong>
+            <span>Perfect for families & offices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us / About -->
+  <section class="section section-cream" id="about">
+    <div class="container about-layout">
+      <div class="about-image-wrap">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop" alt="Fresh fruits at a market" class="about-image" />
+        <div class="about-experience">
+          <strong>100%</strong>
+          <span>Fresh & Quality</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="eyebrow eyebrow-dark">About FreshFruit</p>
+        <h2>Your Trusted Source for <span class="text-green">Fresh Fruits</span></h2>
+        <p>FreshFruit is an online fruit shopping platform based in Kigali, Rwanda. We connect you with fresh, high-quality fruits through a convenient and reliable shopping experience. From everyday favorites to seasonal delights, we make healthy living easier.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🌿</div>
+            <div>
+              <h4>Carefully Selected</h4>
+              <p>We source quality fruits and check freshness so you get the best.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🚚</div>
+            <div>
+              <h4>Convenient Delivery</h4>
+              <p>Order from home and receive your fruits at your preferred location in Kigali.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💰</div>
+            <div>
+              <h4>Fair Prices</h4>
+              <p>Transparent pricing with great value on every order.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📦</div>
+            <div>
+              <h4>Fresh Packaging</h4>
+              <p>Your fruits are handled with care from order to delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow eyebrow-dark">Testimonials</p>
+        <h2>What Our Customers <span class="text-green">Say</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The fruits were so fresh and the delivery was on time. FreshFruit makes it easy to eat healthy at home."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div><strong>Aline M.</strong><span>Kigali</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Great prices and excellent quality. I order every week for my family. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">J</div>
+            <div><strong>Jean Claude N.</strong><span>Kicukiro</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The fruit basket was perfect for our office. Fresh, beautiful, and delivered right to our door."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">D</div>
+            <div><strong>Diane U.</strong><span>Gasabo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Newsletter -->
+  <section class="section section-contact" id="contact">
+    <div class="container contact-layout">
+      <div class="contact-info">
+        <p class="eyebrow eyebrow-dark">Get in Touch</p>
+        <h2>Contact <span class="text-green">FreshFruit</span></h2>
+        <p>Have a question, a bulk order, or need help? We're here for you.</p>
+        <div class="contact-details">
+          <div class="contact-detail"><span class="contact-icon">📍</span><div><strong>Location</strong><p>Kigali, Rwanda</p></div></div>
+          <div class="contact-detail"><span class="contact-icon">📞</span><div><strong>Phone</strong><p>+250 700 000 000</p></div></div>
+          <div class="contact-detail"><span class="contact-icon">✉️</span><div><strong>Email</strong><p>hello@freshfruit.rw</p></div></div>
+          <div class="contact-detail"><span class="contact-icon">🕒</span><div><strong>Hours</strong><p>Mon - Sat: 8:00 AM - 7:00 PM</p></div></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="contactForm">
+          <h3>Send us a message</h3>
+          <div class="form-row">
+            <label class="form-field">
+              <span>Full Name</span>
+              <input type="text" id="contactName" placeholder="Your name" required />
+            </label>
+            <label class="form-field">
+              <span>Phone Number</span>
+              <input type="tel" id="contactPhone" placeholder="+250 ..." />
+            </label>
+          </div>
+          <label class="form-field">
+            <span>Email Address</span>
+            <input type="email" id="contactEmail" placeholder="you@example.com" required />
+          </label>
+          <label class="form-field">
+            <span>Message</span>
+            <textarea id="contactMessage" rows="4" placeholder="How can we help you?" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-note" id="contactFormNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand-footer">
+          <span class="brand-icon">🍃</span>
+          <span class="brand-name">Fresh<span class="brand-accent">Fruit</span></span>
+        </div>
+        <p>Freshness Delivered to Your Door. Your trusted online fruit shop in Rwanda.</p>
+        <div class="socials">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram">ig</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#offers">Special Offers</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#" id="deliveryInfoLink">Delivery Info</a></li>
+          <li><a href="#" id="faqLink">FAQs</a></li>
+          <li><a href="#shop">Order Fresh Fruits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Get updates on fresh arrivals and special offers.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Email for newsletter" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-note" id="newsletterNote" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year"></span> FreshFruit. All rights reserved. | Owner: NTIHANABAYO Elissa</p>
+        <p class="footer-payments">Mobile Money • Cash on Delivery • Cards (coming soon)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="icon-btn close-cart" id="closeCart" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items rendered by JS -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-totals">
+          <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">RWF 0</span></div>
+          <div class="cart-total-row"><span>Delivery</span><span id="cartDelivery">Calculated at checkout</span></div>
+          <div class="cart-total-row cart-total-row-strong"><span>Total</span><span id="cartTotal">RWF 0</span></div>
+        </div>
+        <p class="cart-promo-note">Tip: Use code <strong>FRESH20</strong> for 20% off (demo).</p>
+        <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+        <button class="btn btn-ghost btn-full" id="continueShopping">Continue Shopping</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button class="icon-btn" id="closeCheckout" aria-label="Close checkout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm" class="checkout-form">
+          <div class="checkout-grid">
+            <div class="checkout-section">
+              <h4>Customer Information</h4>
+              <label class="form-field"><span>Full Name *</span><input type="text" required placeholder="Your full name" /></label>
+              <label class="form-field"><span>Phone Number *</span><input type="tel" required placeholder="+250 ..." /></label>
+              <label class="form-field"><span>Email</span><input type="email" placeholder="you@example.com" /></label>
+              <label class="form-field"><span>Delivery Address *</span><input type="text" required placeholder="District, sector, street / landmark" /></label>
+              <label class="form-field"><span>Delivery Instructions</span><textarea rows="2" placeholder="Any notes for delivery"></textarea></label>
+            </div>
+            <div class="checkout-section">
+              <h4>Order Summary</h4>
+              <div id="checkoutSummary" class="checkout-summary"></div>
+              <div class="checkout-total-line"><span>Total</span><strong id="checkoutTotal">RWF 0</strong></div>
+              <label class="form-field"><span>Payment Method</span>
+                <select id="paymentMethod">
+                  <option value="momo">Mobile Money (MTN MoMo / Airtel Money)</option>
+                  <option value="cod">Cash on Delivery</option>
+                  <option value="card">Bank Card (coming soon)</option>
+                </select>
+              </label>
+              <p class="checkout-safe">🔒 This is a demo checkout. No real payment is processed.</p>
+              <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+            </div>
+          </div>
+        </form>
+        <div id="orderSuccess" class="order-success" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for shopping with FreshFruit. This is a demo confirmation.</p>
+          <p class="order-ref">Order reference: <strong id="orderRef"></strong></p>
+          <p>We will contact you to confirm delivery details.</p>
+          <button class="btn btn-primary" id="successClose">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Info Modal -->
+  <div class="modal-overlay" id="infoModal" aria-hidden="true">
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-label="Information">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Info</h3>
+        <button class="icon-btn" id="closeInfoModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
