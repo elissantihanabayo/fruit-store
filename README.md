@@ -17,32 +17,30 @@ FreshFruit is a web-based fruit shopping website for Rwanda, designed to showcas
 
 ### Option 1 (Easiest)
 1. Open the cloned repository folder.
-2. Double-click `start-website.cmd` (or double-click `src\index.html` to open it directly in your browser).
+2. Double-click `start-website.cmd` (or double-click `docs\index.html` to open it directly in your browser).
 
 ### Option 2 (Local server - optional)
 If you have Python installed, run this from the repository root:
 
 ```powershell
-cd src
+cd docs
 python -m http.server 8000
 ```
 
 Then open: http://localhost:8000
 
-## Deploy to GitHub Pages
-- Push this repository to GitHub.
-- Go to **Settings > Pages**.
-- Choose **Deploy from a branch**, select `main` / `/src` as the root, and save.
-- Your site will be available at `https://<username>.github.io/fruit-store/`.
+## Live site
+This repository is published with GitHub Pages from the `main` branch using the `/docs` folder:
+https://elissantihanabayo.github.io/fruit-store/
 
 ## Folder Structure
 
 - `start-website.cmd` - double-click to open the website
-- `src/` - website source code
+- `docs/` - website root (GitHub Pages source)
   - `index.html` - main website page
   - `css/styles.css` - website styles
   - `js/app.js` - website interactivity (cart, filters, demo checkout)
-- `docs/PROJECT_SPEC.md` - full project specification
+  - `PROJECT_SPEC.md` - full project specification
 - `design/` - UI/UX designs and brand assets
 - `assets/` - images, media, and static content
 - `scripts/` - utility scripts
